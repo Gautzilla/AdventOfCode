@@ -1,6 +1,7 @@
+from collections.abc import Callable
 from pathlib import Path
-from pandas import Timestamp, Timedelta
-from typing import Callable
+
+from pandas import Timedelta, Timestamp
 
 
 def read_input(example: bool) -> str:
@@ -51,7 +52,7 @@ class Solver:
 
 
 def create_solvers(year: int) -> None:
-    year_folder_path = Path(f"{Path.cwd()}/{year}")
+    year_folder_path = Path(f"{Path.cwd()}/src/{year}")
     with open("puzzle_template.py") as t:
         template = t.read()
     for day in range(1, 13):
