@@ -60,4 +60,4 @@ def create_solvers(year: int) -> None:
 
 
 if __name__ == "__main__":
-    create_solvers(2025)
+    create_solvers(2026)
