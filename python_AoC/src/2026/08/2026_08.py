@@ -1,15 +1,17 @@
+from typing import Any
+
 from template_creator import run_puzzle
 
 
-def part1(puzzle_input: str) -> any:
+def part1(puzzle_input: str) -> Any:
     return ""
 
 
-def part2(puzzle_input: str) -> any:
+def part2(puzzle_input: str) -> Any:
     return ""
 
 
-def solve(puzzle_input: str) -> tuple[any, any]:
+def solve(puzzle_input: str) -> tuple[Any, Any]:
     part_one = part1(puzzle_input)
     part_two = part2(puzzle_input)
 
