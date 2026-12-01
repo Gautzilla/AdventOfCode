@@ -52,7 +52,7 @@ class Solver:
 
 
 def create_solvers(year: int) -> None:
-    year_folder_path = Path(f"{Path.cwd()}/src/{year}")
+    year_folder_path = Path(f"{Path.cwd()}/{year}")
     with open("puzzle_template.py") as t:
         template = t.read()
     for day in range(1, 13):
