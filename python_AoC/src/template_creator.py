@@ -1,6 +1,7 @@
+from collections.abc import Callable
 from pathlib import Path
-from pandas import Timestamp, Timedelta
-from typing import Callable
+
+from pandas import Timedelta, Timestamp
 
 
 def read_input(example: bool) -> str:
