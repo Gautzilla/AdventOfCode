@@ -43,7 +43,7 @@ class Solver:
         for input in ("example_input.txt", "puzzle_input.txt"):
             if (directory / input).exists():
                 continue
-            (directory/input).touch()
+            (directory / input).touch()
         if (directory / f"{str(self)}.py").exists():
             return
         with open(directory / f"{str(self)}.py", "w") as f:

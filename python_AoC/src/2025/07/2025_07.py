@@ -3,17 +3,21 @@ from template_creator import run_puzzle
 splitters = set()
 grid_size = dict()
 
-def move_down(tachyon: tuple[int,int]) -> tuple[int,int]:
-    return tachyon[0], tachyon[1]+1
 
-def split(tachyon: tuple[int,int]) -> set[tuple[int,int]]:
-    candidates = {(tachyon[0]-1,tachyon[1]), (tachyon[0]+1,tachyon[1])}
+def move_down(tachyon: tuple[int, int]) -> tuple[int, int]:
+    return tachyon[0], tachyon[1] + 1
+
+
+def split(tachyon: tuple[int, int]) -> set[tuple[int, int]]:
+    candidates = {(tachyon[0] - 1, tachyon[1]), (tachyon[0] + 1, tachyon[1])}
     return {new for new in candidates if is_in_grid(new)}
 
-def is_in_grid(tachyon: tuple[int,int]) -> bool:
+
+def is_in_grid(tachyon: tuple[int, int]) -> bool:
     return 0 <= tachyon[0] < grid_size["x"] and 0 <= tachyon[1] < grid_size["y"]
 
-def part1(start: tuple[int,int]) -> int:
+
+def part1(start: tuple[int, int]) -> int:
     visited = set()
     running = {start}
     nb_splits = 0
@@ -28,15 +32,16 @@ def part1(start: tuple[int,int]) -> int:
             splitted = split(tachyon)
             visited |= splitted
             running |= splitted
-            nb_splits+=1
+            nb_splits += 1
             continue
         visited.add(tachyon)
         running.add(tachyon)
     return nb_splits
 
-def part2(start: tuple[int,int]) -> any:
-    running = {(move_down(start),1)} # Coords, nb_paths
-    while any(r[0][1] < grid_size["y"]-1 for r in running):
+
+def part2(start: tuple[int, int]) -> any:
+    running = {(move_down(start), 1)}  # Coords, nb_paths
+    while any(r[0][1] < grid_size["y"] - 1 for r in running):
         next_row = {}
         while running:
             tachyon, nb_paths = running.pop()
@@ -50,21 +55,22 @@ def part2(start: tuple[int,int]) -> any:
         running = {(coords, nb_paths) for coords, nb_paths in next_row.items()}
     return sum(nb_paths for coords, nb_paths in running)
 
-def parse_input(puzzle_input: str) -> tuple[int,int]:
-    start = (0,0)
+
+def parse_input(puzzle_input: str) -> tuple[int, int]:
+    start = (0, 0)
     for y, line in enumerate(puzzle_input.splitlines()):
         for x, c in enumerate(line):
             if c == "S":
-                start = (x,y)
+                start = (x, y)
             if c == "^":
-                splitters.add((x,y))
+                splitters.add((x, y))
     return start
 
 
 def solve(puzzle_input: str) -> tuple[any, any]:
     start = parse_input(puzzle_input)
     grid_size["x"] = len(puzzle_input.splitlines()[0])
-    grid_size["y"]=len(puzzle_input.splitlines())
+    grid_size["y"] = len(puzzle_input.splitlines())
     part_one = part1(start)
     part_two = part2(start)
 

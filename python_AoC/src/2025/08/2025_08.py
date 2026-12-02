@@ -5,6 +5,7 @@ from typing import Iterable
 
 from template_creator import run_puzzle
 
+
 class Circuit:
     def __init__(self, boxes: Iterable[Box]) -> None:
         self.boxes = {*boxes}
@@ -23,27 +24,33 @@ class Circuit:
     def merge(cls, c1: Circuit, c2: Circuit) -> Circuit:
         return cls(c1.boxes.union(c2.boxes))
 
+
 class Box:
     def __init__(self, coords: str) -> None:
         self.coords = tuple(map(int, coords.split(",")))
         self.circuit = None
 
     def distance(self, other: Box) -> float:
-        return math.sqrt(sum((sc-oc)**2 for sc, oc in zip(self.coords, other.coords)))
+        return math.sqrt(
+            sum((sc - oc) ** 2 for sc, oc in zip(self.coords, other.coords))
+        )
 
     def __repr__(self) -> str:
-        return ",".join(map(str,self.coords))
+        return ",".join(map(str, self.coords))
+
 
 def parse_boxes(puzzle_input: str) -> list[Box]:
     return [Box(coords=line) for line in puzzle_input.splitlines()]
 
-def parse_distances(boxes: list[Box]) -> dict[tuple[Box,Box], float]:
+
+def parse_distances(boxes: list[Box]) -> dict[tuple[Box, Box], float]:
     output = {}
-    
-    for idx,box1 in enumerate(boxes):
-        for box2 in boxes[idx+1:]:
+
+    for idx, box1 in enumerate(boxes):
+        for box2 in boxes[idx + 1 :]:
             output |= {(box1, box2): box1.distance(box2)}
     return output
+
 
 def link(box1: Box, box2: Box, circuits: set[Circuit]) -> None:
     c1 = next((circuit for circuit in circuits if box1 in circuit), None)
@@ -63,14 +70,18 @@ def link(box1: Box, box2: Box, circuits: set[Circuit]) -> None:
         return
     circuits.add(Circuit((box1, box2)))
 
+
 def part1(distances: list) -> int:
     distances = distances[:1000]
     circuits = set()
     while distances:
-        (box1,box2),_ = distances.pop(0)
-        link(box1,box2,circuits)
-    c1,c2,c3 = map(lambda c: c.size,list(sorted(circuits, key= lambda c: c.size))[-3:])
-    return c1*c2*c3
+        (box1, box2), _ = distances.pop(0)
+        link(box1, box2, circuits)
+    c1, c2, c3 = map(
+        lambda c: c.size, list(sorted(circuits, key=lambda c: c.size))[-3:]
+    )
+    return c1 * c2 * c3
+
 
 def part2(boxes: list[Box], distances: list) -> int:
     circuits = set()
