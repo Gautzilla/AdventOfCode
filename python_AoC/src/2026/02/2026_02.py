@@ -32,23 +32,23 @@ def part2(puzzle_input: str) -> int:
     instructions = {letter: puzzle_input.count(letter) for letter in SEQUENCE}
 
     current_position = "r"
-    # We're already at r so we account for the one we'll retract later
-    instructions[current_position] += 1
     result = 0
 
     while any(instructions.values()):
         if instructions[current_position]:
-            # We don't go to the current position, we're already there
-            instructions[current_position] = max(0, instructions[current_position] - 1)
             # Max distance is next same value so we go there repeatedly
             result += max(0, len(SEQUENCE) * (instructions[current_position]))
             instructions[current_position] = 0
 
+        # Find target
         sequence = optimized_sequence(current_position)
         target = next((t for t in sequence if instructions[t]), None)
         if not target:
             break
+
+        # Move to target
         result += distance(current_position, target)
+        instructions[target] -= 1
         current_position = target
 
     return result
