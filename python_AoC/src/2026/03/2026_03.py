@@ -35,19 +35,6 @@ def candidates_p2(
     return {t for t in trees if t[1] > tree[1] and t[0] >= tree[0]}
 
 
-def print_square(
-    trees: set[tuple[int, int]], square_trees: set[tuple[int, int]]
-) -> None:
-    w = max(t[0] for t in trees)
-    h = max(t[1] for t in trees)
-    for line in range(w + 1):
-        s = ""
-        for col in range(h + 1):
-            c = (col, line)
-            s += "o" if c in square_trees else "#" if c in trees else "."
-        print(s)
-
-
 def nb_squares_from_tree(
     tree: tuple[int, int], trees: set[tuple[int, int]], part: int
 ) -> int:
