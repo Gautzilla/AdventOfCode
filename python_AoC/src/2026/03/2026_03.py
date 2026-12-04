@@ -32,7 +32,7 @@ def candidates_p1(
 def candidates_p2(
     tree: tuple[int, int], trees: set[tuple[int, int]]
 ) -> set[tuple[int, int]]:
-    return {t for t in trees if t[1] > tree[1] and t[0] > tree[0]}
+    return {t for t in trees if t[1] > tree[1] and t[0] >= tree[0]}
 
 
 def print_square(
@@ -76,7 +76,7 @@ def part1(trees: set[tuple[int, int]]) -> int:
 
 
 def part2(trees: set[tuple[int, int]]) -> int:
-    return part1(trees) + sum(nb_squares_from_tree(t, trees, part=2) for t in trees)
+    return sum(nb_squares_from_tree(t, trees, part=2) for t in trees)
 
 
 def solve(puzzle_input: str) -> tuple[Any, Any]:
