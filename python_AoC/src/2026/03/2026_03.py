@@ -44,7 +44,6 @@ def nb_squares_from_tree(
     for t in candidates:
         vect = vect_coordinates(tree, t)
         found = True
-        square = {tree, t}
         for _ in range(2):
             next_tree, next_vect = next_clockwise(t, vect)
             if next_tree not in trees:
@@ -52,7 +51,6 @@ def nb_squares_from_tree(
                 break
             vect = next_vect
             t = next_tree
-            square.add(t)
         if found:
             output += 1
     return output
