@@ -10,56 +10,41 @@ def parse_trees_coordinates(puzzle_input: str) -> set[tuple[int,int]]:
 				output.add((x, y))
 	return output
 
-def same_row_right(tree: tuple[int,int], trees: set[tuple[int,int]]) -> set[tuple[int,int]]:
-	return {
-		t for t in trees if t[0] > tree[0] and t[1] == tree[1]
-	}
+def next_clockwise(tree: tuple[int,int], vect: tuple[int,int]) -> tuple[tuple[int,int],tuple[int,int]]:
+	rotated_vect = (-1*vect[1], vect[0])
+	return (tree[0] + rotated_vect[0], tree[1] + rotated_vect[1]), rotated_vect
 
-def same_column_down(tree: tuple[int,int], trees: set[tuple[int,int]]) -> set[tuple[int,int]]:
-	return {
-		t for t in trees if t[0] == tree[0] and t[1] > tree[1]
-	}
+def vect_coordinates(t1: tuple[int,int], t2: tuple[int,int]) -> tuple[int,int]:
+	return t2[0] - t1[0], t2[1] - t1[1]
 
-def has_lower_right_border(ur: tuple[int,int], ll: tuple[int,int], trees: set[tuple[int,int]]) -> bool:
-	return (ur[0], ll[1]) in trees
-
-def get_ll_tree(ul: tuple[int,int], ur: tuple[int,int], trees: set[tuple[int,int]]) -> tuple[int,int]|None:
-	distance = ur[0]- ul[0]
-	y = ul[1] + distance
-
-	if (target:=(ul[0],y)) in trees:
-		return target
-
-	return None
-
-def nb_squares_from_tree(tree: tuple[int,int], trees: set[tuple[int,int]]) -> int:
-	row_trees = same_row_right(tree, trees)
-	column_trees = same_column_down(tree, trees)
-
-	output = set()
-
-	for ur in row_trees:
-		ll = get_ll_tree(ul=tree, ur=ur, trees=column_trees)
-		if not ll:
-			continue
-		if has_lower_right_border(ur, ll, trees):
-			output.add((ur[0], ll[1]))
-
-	return len(output)
-
+def nb_squares_from_tree(tree: tuple[int,int], trees:set[tuple[int,int]]) -> int:
+	candidates = {t for t in trees if t[1] == tree[1] and t[0] > tree[0]}
+	output = 0
+	for t in candidates:
+		vect = vect_coordinates(tree,t)
+		found = True
+		for _ in range(2):
+			next_tree, next_vect = next_clockwise(t, vect)
+			if next_tree not in trees:
+				found = False
+				break
+			vect=next_vect
+			t = next_tree
+		if found:
+			output+=1
+	return output
 
 
 def part1(trees: set[tuple[int,int]]) -> int:
 	return sum(nb_squares_from_tree(t, trees) for t in trees)
 
-
-def part2(puzzle_input: str) -> Any:
-	return ""
+def part2(trees: set[tuple[int,int]]) -> int:
+	return 0
 
 def solve(puzzle_input: str) -> tuple[Any, Any]:
 	trees = parse_trees_coordinates(puzzle_input)
 	part_one = part1(trees)
-	part_two = part2(puzzle_input)
+	part_two = part2(trees)
 
 	return part_one, part_two
 
