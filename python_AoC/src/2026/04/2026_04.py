@@ -9,7 +9,8 @@ def next_colors_follow_pattern_color(color: str, next_colors: str) -> bool:
             continue
         if color == "?":
             color = next_color
-        if color != "?" and next_color != color:
+            continue
+        if next_color != color:
             return False
     return True
 
