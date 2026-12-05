@@ -16,8 +16,6 @@ def next_colors_follow_pattern_color(color: str, next_colors: str) -> bool:
 
 def is_pattern_sufficient(pattern: str, barcode: str) -> bool:
     pattern_length = len(pattern)
-    if pattern == "o??v?":
-        pass
     for idx, color in enumerate(pattern):
         if not next_colors_follow_pattern_color(
             color=color, next_colors=barcode[idx + pattern_length :: pattern_length]
