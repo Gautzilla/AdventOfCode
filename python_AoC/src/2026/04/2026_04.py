@@ -35,7 +35,7 @@ def part1(puzzle_input: str) -> Any:
 
 
 def part2(puzzle_input: str) -> Any:
-    return ""
+    return nb_instructions("".join(puzzle_input.splitlines()))
 
 
 def solve(puzzle_input: str) -> tuple[Any, Any]:
