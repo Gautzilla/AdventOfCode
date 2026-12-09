@@ -61,17 +61,45 @@ def part1(distances: dict[int, list[int]]) -> int:
     )
 
 
-def part2(distances: dict[int, list[int]]) -> Any:
-    return ""
+def part2(distances: dict[int, list[int]], corners: set[int]) -> Any:
+    corners = list(corners)
+
+    # Setting corners in an abcd rectangle, where a is corners[0]
+    a = corners[0]
+    a_distances = distances[a]
+    c = corners[a_distances.index(max(a_distances))]
+    # Setting b and d arbitrarily, we'll try rotations and reflexions later
+    b,d = [corner for corner in corners if corner != a and corner != c]
+
+    ac,bc,cc,dc = (corners.index(corner) for corner in (a,b,c,d))
+
+    width = distances[a][corners.index(b)]
+    height = distances[a][corners.index(d)]
+
+    # Did some maths on a sheet
+    def coords(light: int) -> tuple[int, int]:
+        light_distances = distances[light]
+        x = (light_distances[ac]+light_distances[dc]-height)//2
+        y = (light_distances[ac] + light_distances[bc] - width) // 2
+        return x,y
+
+    known_coords = {
+        1: (11,20),
+        2: (10,22),
+        3: (12,20),
+    }
+
+    return coords(7)
 
 
 def solve(puzzle_input: str) -> tuple[Any, Any]:
     lights = parse_input(puzzle_input)
     corners = {light for light, connected in lights.items() if len(connected) == 2}
+
     distances = distances_from_corners(lights, corners)
 
     part_one = part1(distances)
-    part_two = part2(distances)
+    part_two = part2(distances, corners)
 
     return part_one, part_two
 
