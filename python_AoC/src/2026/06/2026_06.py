@@ -22,20 +22,26 @@ def parse_input(puzzle_input: str) -> dict[int, set[int]]:
     return output
 
 
-def BFS(lights: dict[int, set[int]]) -> dict[int, list[int]]:
-    corners = {light for light, connected in lights.items() if len(connected) == 2}
+def BFS(lights: dict[int, set[int]], starting_light: int) -> dict[int, int]:
+    queue = deque([(starting_light, 0)])
+    corner_distances = {}
+    while queue:
+        light, distance = queue.popleft()
+        corner_distances[light] = distance
+        for neighbor in lights[light]:
+            if neighbor in corner_distances:
+                continue
+            queue.append((neighbor, distance + 1))
+            corner_distances[neighbor] = distance + 1
+    return corner_distances
+
+
+def distances_from_corners(
+    lights: dict[int, set[int]], corners: set[int]
+) -> dict[int, list[int]]:
     output = {}
     for idx, corner in enumerate(corners):
-        queue = deque([(corner, 0)])
-        corner_distances = {}
-        while queue:
-            light, distance = queue.popleft()
-            corner_distances[light] = distance
-            for neighbor in lights[light]:
-                if neighbor in corner_distances:
-                    continue
-                queue.append((neighbor, distance + 1))
-                corner_distances[neighbor] = distance + 1
+        corner_distances = BFS(lights, corner)
         if idx == 0:
             output = {
                 light: [distance, None, None, None]
@@ -47,8 +53,7 @@ def BFS(lights: dict[int, set[int]]) -> dict[int, list[int]]:
     return output
 
 
-def part1(lights: dict[int, set[int]]) -> int:
-    distances = BFS(lights)
+def part1(distances: dict[int, list[int]]) -> int:
     return next(
         light
         for light, distance in distances.items()
@@ -56,17 +61,20 @@ def part1(lights: dict[int, set[int]]) -> int:
     )
 
 
-def part2(puzzle_input: str) -> Any:
+def part2(distances: dict[int, list[int]]) -> Any:
     return ""
 
 
 def solve(puzzle_input: str) -> tuple[Any, Any]:
     lights = parse_input(puzzle_input)
-    part_one = part1(lights)
-    part_two = part2(puzzle_input)
+    corners = {light for light, connected in lights.items() if len(connected) == 2}
+    distances = distances_from_corners(lights, corners)
+
+    part_one = part1(distances)
+    part_two = part2(distances)
 
     return part_one, part_two
 
 
 if __name__ == "__main__":
-    run_puzzle(solve_function=solve, example=False)
+    run_puzzle(solve_function=solve, example=True)
